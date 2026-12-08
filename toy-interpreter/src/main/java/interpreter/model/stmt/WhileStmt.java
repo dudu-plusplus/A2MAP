@@ -8,6 +8,7 @@ import interpreter.model.exp.IExp;
 import interpreter.model.type.BoolType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
+import java.util.Optional;
 
 public class WhileStmt implements IStmt
 {
@@ -21,7 +22,7 @@ public class WhileStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IValue condVal;
         try
@@ -45,7 +46,7 @@ public class WhileStmt implements IStmt
             exeStack.push(this.stmt);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

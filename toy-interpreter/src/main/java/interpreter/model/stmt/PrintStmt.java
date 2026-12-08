@@ -6,6 +6,7 @@ import interpreter.model.PrgState;
 import interpreter.model.adt.IList;
 import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
+import java.util.Optional;
 
 public class PrintStmt implements IStmt
 {
@@ -17,7 +18,7 @@ public class PrintStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IList<IValue> out = state.getOut();
         IValue val;
@@ -30,7 +31,7 @@ public class PrintStmt implements IStmt
             throw new StatementException(e.getMessage());
         }
         out.add(val);
-        return state;
+        return Optional.empty();
     }
 
     @Override

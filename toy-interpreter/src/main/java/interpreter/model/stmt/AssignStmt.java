@@ -7,6 +7,7 @@ import interpreter.model.PrgState;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.exp.IExp;
 import interpreter.model.value.IValue;
+import java.util.Optional;
 
 public class AssignStmt implements IStmt
 {
@@ -20,7 +21,7 @@ public class AssignStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IDictionary<String, IValue> symTable = state.getSymTable();
 
@@ -55,7 +56,7 @@ public class AssignStmt implements IStmt
         }
 
         symTable.put(this.id, val);
-        return state;
+        return Optional.empty();
     }
 
     @Override

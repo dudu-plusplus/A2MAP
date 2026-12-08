@@ -1,9 +1,11 @@
 package interpreter.model.stmt;
 
-import interpreter.exceptions.StatementException;
+import interpreter.exceptions.MyException;
 import interpreter.model.PrgState;
+import java.util.Optional;
 
-public interface IStmt {
-    PrgState execute(PrgState state) throws StatementException;
+public interface IStmt
+{
+    Optional<PrgState> execute(PrgState state) throws MyException;
     String toString();
 }

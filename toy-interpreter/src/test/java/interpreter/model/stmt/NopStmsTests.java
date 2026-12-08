@@ -6,6 +6,7 @@ import interpreter.model.adt.MyDictionary;
 import interpreter.model.adt.MyHeap;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
+import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -24,6 +25,7 @@ class NopStmsTests
         );
         state.getExeStack().pop();
         IStmt nop = new NopStmt();
-        assertEquals(state, nop.execute(state));
+        assertEquals(Optional.empty(), nop.execute(state));
+        assertTrue(state.getExeStack().isEmpty());
     }
 }

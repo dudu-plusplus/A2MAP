@@ -8,6 +8,7 @@ import interpreter.model.exp.IExp;
 import interpreter.model.type.BoolType;
 import interpreter.model.value.BoolValue;
 import interpreter.model.value.IValue;
+import java.util.Optional;
 
 public class IfStmt implements IStmt
 {
@@ -23,7 +24,7 @@ public class IfStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IValue val;
         try
@@ -50,7 +51,7 @@ public class IfStmt implements IStmt
             exeStack.push(this.elseStmt);
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

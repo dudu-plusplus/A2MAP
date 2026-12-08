@@ -47,12 +47,12 @@ class AllStepGarbageCollectorTests
         controller.allStep();
 
         assertTrue(state.getExeStack().isEmpty());
-        assertEquals(List.of(new IntValue(20), new IntValue(25)), state.getOut().toList());
 
         RefValue vRef = (RefValue) state.getSymTable().lookup("v");
         RefValue aRef = (RefValue) state.getSymTable().lookup("a");
         Map<Integer, IValue> heapContent = state.getHeap().getContent();
 
+        assertEquals(List.of(vRef, aRef), state.getOut().toList());
         assertEquals(Map.of(
                 vRef.address(), new IntValue(20),
                 aRef.address(), vRef

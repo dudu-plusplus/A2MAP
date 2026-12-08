@@ -1,30 +1,37 @@
 package interpreter.model.stmt;
 
+import interpreter.exceptions.MyException;
 import interpreter.exceptions.StatementException;
 import interpreter.model.PrgState;
 import interpreter.model.type.IType;
+import java.util.Optional;
 
-public class VarDeclStmt implements IStmt {
+public class VarDeclStmt implements IStmt
+{
     private final String name;
     private final IType typ;
 
-    public VarDeclStmt(String name, IType typ) {
+    public VarDeclStmt(String name, IType typ)
+    {
         this.name = name;
         this.typ = typ;
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException {
+    public Optional<PrgState> execute(PrgState state) throws MyException
+    {
         var symTable = state.getSymTable();
-        if (symTable.isDefined(name)) {
-            throw new StatementException("Variable " + name + " already exists in the symTable.");
+        if (symTable.isDefined(this.name))
+        {
+            throw new StatementException("Variable " + this.name + " already exists in the symTable.");
         }
-        symTable.put(name, typ.defaultValue());
-        return state;
+        symTable.put(this.name, this.typ.defaultValue());
+        return Optional.empty();
     }
 
     @Override
-    public String toString() {
-        return typ.toString() + " " + name;
+    public String toString()
+    {
+        return this.typ.toString() + " " + this.name;
     }
 }

@@ -12,6 +12,7 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public class CloseRFileStmt implements IStmt
 {
@@ -23,7 +24,7 @@ public class CloseRFileStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IDictionary<StringValue, BufferedReader> fileTable = state.getFileTable();
 
@@ -75,7 +76,7 @@ public class CloseRFileStmt implements IStmt
             throw new StatementException("Error closing file: " + fileName.val());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

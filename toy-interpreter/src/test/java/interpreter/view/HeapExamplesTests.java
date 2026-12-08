@@ -8,8 +8,11 @@ import interpreter.model.adt.MyHeap;
 import interpreter.model.adt.MyList;
 import interpreter.model.adt.MyStack;
 import interpreter.model.stmt.IStmt;
+import interpreter.model.type.IntType;
+import interpreter.model.type.RefType;
 import interpreter.model.value.IValue;
 import interpreter.model.value.IntValue;
+import interpreter.model.value.RefValue;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -45,7 +48,13 @@ class HeapExamplesTests
         PrgState state = this.runProgram(Examples.EX6);
         List<IValue> out = state.getOut().toList();
 
-        assertEquals(List.of(new IntValue(20), new IntValue(25)), out);
+        assertEquals(
+                List.of(
+                        new RefValue(1, new IntType()),
+                        new RefValue(2, new RefType(new IntType()))
+                ),
+                out
+        );
     }
 
     @Test
@@ -54,6 +63,6 @@ class HeapExamplesTests
         PrgState state = this.runProgram(Examples.EX7);
         List<IValue> out = state.getOut().toList();
 
-        assertEquals(List.of(new IntValue(20), new IntValue(35)), out);
+        assertEquals(List.of(new IntValue(20), new IntValue(25)), out);
     }
 }

@@ -12,6 +12,7 @@ import interpreter.model.value.StringValue;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public class OpenRFileStmt implements IStmt
 {
@@ -23,7 +24,7 @@ public class OpenRFileStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IDictionary<String, IValue> symTable = state.getSymTable();
         IDictionary<StringValue, BufferedReader> fileTable = state.getFileTable();
@@ -59,7 +60,7 @@ public class OpenRFileStmt implements IStmt
             throw new StatementException("Could not open file: " + fileName.val());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override

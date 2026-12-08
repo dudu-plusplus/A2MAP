@@ -14,6 +14,7 @@ import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.util.Optional;
 
 public class ReadFileStmt implements IStmt
 {
@@ -27,7 +28,7 @@ public class ReadFileStmt implements IStmt
     }
 
     @Override
-    public PrgState execute(PrgState state) throws StatementException
+    public Optional<PrgState> execute(PrgState state) throws MyException
     {
         IDictionary<String, IValue> symTable = state.getSymTable();
         IDictionary<StringValue, BufferedReader> fileTable = state.getFileTable();
@@ -98,7 +99,7 @@ public class ReadFileStmt implements IStmt
             throw new StatementException("Invalid integer in file: " + fileName.val());
         }
 
-        return state;
+        return Optional.empty();
     }
 
     @Override
