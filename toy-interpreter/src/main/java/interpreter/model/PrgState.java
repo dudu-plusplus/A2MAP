@@ -1,5 +1,6 @@
 package interpreter.model;
 
+import interpreter.exceptions.MyException;
 import interpreter.model.adt.IDictionary;
 import interpreter.model.adt.IHeap;
 import interpreter.model.adt.IList;
@@ -13,9 +14,14 @@ import interpreter.model.value.IValue;
 import interpreter.model.value.StringValue;
 
 import java.io.BufferedReader;
+import java.util.Optional;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class PrgState
 {
+    private static final AtomicInteger nextId = new AtomicInteger(1);
+
+    private final int id;
     private IStack<IStmt> exeStack;
     private IDictionary<String, IValue> symTable;
     private IList<IValue> out;
@@ -32,6 +38,7 @@ public class PrgState
             IStmt program
     )
     {
+        this.id = nextId.getAndIncrement();
         this.exeStack = exeStack;
         this.symTable = symTable;
         this.out = out;
@@ -51,6 +58,26 @@ public class PrgState
                 new MyHeap(),
                 program
         );
+    }
+
+    public int getId()
+    {
+        return this.id;
+    }
+
+    public boolean isNotCompleted()
+    {
+        return !this.exeStack.isEmpty();
+    }
+
+    public Optional<PrgState> oneStep() throws MyException
+    {
+        if (this.exeStack.isEmpty())
+        {
+            throw new MyException("Execution stack is empty.");
+        }
+        IStmt crtStmt = this.exeStack.pop();
+        return crtStmt.execute(this);
     }
 
     public IStack<IStmt> getExeStack()
@@ -91,7 +118,8 @@ public class PrgState
     @Override
     public String toString()
     {
-        return "ExeStack:\n" + this.exeStack +
+        return "Id: " + this.id +
+                "\nExeStack:\n" + this.exeStack +
                 "\nSymTable:\n" + this.symTable +
                 "\nOut:\n" + this.out +
                 "\nFileTable:\n" + this.fileTable +
