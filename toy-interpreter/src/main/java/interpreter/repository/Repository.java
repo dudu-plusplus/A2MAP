@@ -6,8 +6,9 @@ import interpreter.model.PrgState;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.ArrayList;
+import java.io.PrintWriter;
 import java.util.List;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 public class Repository implements IRepository
 {
@@ -21,7 +22,7 @@ public class Repository implements IRepository
 
     public Repository(PrgState state, String logFilePath)
     {
-        this.prgStates = new ArrayList<>();
+        this.prgStates = new CopyOnWriteArrayList<>();
         this.prgStates.add(state);
         this.logFilePath = logFilePath;
     }
@@ -41,16 +42,15 @@ public class Repository implements IRepository
     @Override
     public void setPrgList(List<PrgState> prgList)
     {
-        this.prgStates = prgList;
+        this.prgStates = new CopyOnWriteArrayList<>(prgList);
     }
 
     @Override
     public void logPrgStateExec(PrgState state) throws RepositoryException
     {
-        try (var logFile = new BufferedWriter(new FileWriter(this.logFilePath, true)))
+        try (PrintWriter logFile = new PrintWriter(new BufferedWriter(new FileWriter(this.logFilePath, true))))
         {
-            logFile.write(state.toLogString());
-            logFile.flush();
+            logFile.print(state.toLogString());
         }
         catch (IOException e)
         {
